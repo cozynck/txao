@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Same file in cozynck/website and cozynck/txao (socials/index.html): change both together -->
+<!-- Same page as socials/index.html in cozynck/website, except analytics: this copy uses TXAO Analytics -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Socials | Nick</title>
@@ -69,12 +69,6 @@ footer { display: grid; justify-items: center; gap: .5rem; margin-top: 1.5rem; }
 #legal { justify-self: center; color: #a1a1aa; font-size: .75rem; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: .1em; padding: .75rem 0; }
 #legal:hover { color: #fff; }
 
-#consent { position: fixed; left: 0; bottom: 0; width: 100%; z-index: 10; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; padding: 1rem; background: #0b0d11; border-top: 1px solid rgba(255,255,255,.1); font-size: .875rem; color: #d4d4d8; }
-#consent[hidden] { display: none; }
-#consent p { max-width: 46rem; }
-#consent button { min-height: 44px; padding: 0 1.5rem; border: 1px solid rgba(255,255,255,.35); border-radius: .75rem; font-weight: 700; }
-#consent button:hover { background: rgba(255,255,255,.1); }
-
 @media (min-width: 640px) { main { padding: 1.5rem; } #box { padding: 1.75rem; } }
 /* no hover on touch screens, so say where the footer link goes */
 @media (hover: none) { #done span { grid-area: auto; } #done span + span { opacity: 1; margin-top: .5rem; font-size: .6875rem; color: #a1a1aa; } }
@@ -129,12 +123,6 @@ footer { display: grid; justify-items: center; gap: .5rem; margin-top: 1.5rem; }
 </div>
 </main>
 
-<div id="consent" hidden>
-    <p>We use cookies and Google Analytics to improve our website and analyze traffic. Do you accept the use of cookies?</p>
-    <button type="button" data-consent="denied">Decline</button>
-    <button type="button" data-consent="granted">Accept</button>
-</div>
-
 <script>
 // [name, simpleicons slug, hover colour, handle, url]
 const links = [
@@ -167,23 +155,18 @@ document.getElementById('sites').innerHTML = links.filter(link => !link[3]).map(
 document.getElementById('links').innerHTML = links.filter(link => link[3]).map(row).join('');
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// PC: scale the box and the cookie bar together, keeping room above and below the box
+// PC: scale the box, keeping room above and below the box
 function fit() {
-    const main = document.querySelector('main'), box = document.getElementById('box'), bar = document.getElementById('consent');
-    main.style.cssText = ''; bar.style.zoom = ''; document.body.style.paddingBottom = '';
-    // phones: nothing is scaled, the page just scrolls far enough to clear the bar
-    if (innerWidth < 900) { document.body.style.paddingBottom = `${bar.offsetHeight}px`; return; }
-    const width = main.offsetWidth, height = box.offsetHeight, barHeight = bar.offsetHeight;
-    const zoom = Math.max(1, Math.min(innerWidth / width, innerHeight * 0.88 / (height + barHeight)));
-    const space = Math.max(16, (innerHeight / zoom - barHeight - height) / 2);
-    bar.style.zoom = zoom;
+    const main = document.querySelector('main'), box = document.getElementById('box');
+    main.style.cssText = '';
+    if (innerWidth < 900) return; // phones: nothing is scaled
+    const width = main.offsetWidth, height = box.offsetHeight;
+    const zoom = Math.max(1, Math.min(innerWidth / width, innerHeight * 0.88 / height));
+    const space = Math.max(16, (innerHeight / zoom - height) / 2);
     main.style.cssText = `width: ${width}px; zoom: ${zoom}; padding-top: ${space}px; padding-bottom: ${space}px`;
-    document.body.style.paddingBottom = `${barHeight * zoom}px`;
 }
 addEventListener('resize', fit);
 addEventListener('load', fit);
-// after Accept or Decline the bar is gone
-document.getElementById('consent').addEventListener('click', () => setTimeout(fit));
 document.fonts.ready.then(fit);
 fit();
 
@@ -210,27 +193,9 @@ document.addEventListener('visibilitychange', () => document.hidden || listen())
 
 // on txao.eu the tab icon is the TXAO logo
 if (/(^|\.)txao\.eu$/.test(location.hostname)) document.querySelector('link[rel="icon"]').href = '/assets/txao-favicon-512.png';
-
-// analytics only after a yes, same stored choice as the About page
-function analytics() {
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0WHX0WMFTC';
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date());
-    gtag('config', 'G-0WHX0WMFTC');
-}
-const consent = localStorage.getItem('siteCookieConsent'), banner = document.getElementById('consent');
-if (consent === 'granted') analytics();
-else if (!consent) banner.hidden = false;
-banner.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-    localStorage.setItem('siteCookieConsent', b.dataset.consent);
-    banner.hidden = true;
-    if (b.dataset.consent === 'granted') analytics();
-}));
 </script>
+<!-- TXAO Analytics, stream "txao socials": no cookies, so no consent bar -->
+<script defer src="https://sync.thataustrianone.eu/v1/collect.js" data-stream="h540qmmcydgemd7znpiw" data-key="BF6ROUQvdG9_N2IHH3p3esiholSfJ9iy3QBq-aUPLvFLVv1DDKefD3ANZ2HgBwPVT6W7ghj2NO5OJEJt7GcUJbg"></script>
 <script src="https://thataustrianone.eu/assets/garden.js?v=3"></script>
 </body>
 </html>
