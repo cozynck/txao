@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Same page as socials/index.html in cozynck/website, except analytics: this copy uses TXAO Analytics -->
+<!-- Same file in cozynck/website and cozynck/txao (socials/index.html): change both together -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Socials | Nick</title>
@@ -108,7 +108,7 @@ footer { display: grid; justify-items: center; gap: .5rem; margin-top: 1.5rem; }
         </a>
     </div>
 
-<a id="now" class="idle" href="https://open.spotify.com/user/31sgsrlrsi2k635blq2rkgrymqva" target="_blank" rel="noopener noreferrer">
+    <a id="now" class="idle" href="https://open.spotify.com/user/31sgsrlrsi2k635blq2rkgrymqva" target="_blank" rel="noopener noreferrer">
         <span class="vinyl"><img id="cover" src="https://cdn.simpleicons.org/spotify" alt=""></span>
         <span><b id="song">Spotify</b><small id="artist">Connecting...</small></span>
     </a>
@@ -194,7 +194,7 @@ document.addEventListener('visibilitychange', () => document.hidden || listen())
 // on txao.eu the tab icon is the TXAO logo
 if (/(^|\.)txao\.eu$/.test(location.hostname)) document.querySelector('link[rel="icon"]').href = '/assets/txao-favicon-512.png';
 </script>
-<!-- TXAO Analytics, stream "txao socials": no cookies, so no consent bar -->
+<!-- TXAO Analytics, stream "txao socials", for both domains: no cookies, so no consent bar -->
 <script defer src="https://sync.thataustrianone.eu/v1/collect.js" data-stream="h540qmmcydgemd7znpiw" data-key="BF6ROUQvdG9_N2IHH3p3esiholSfJ9iy3QBq-aUPLvFLVv1DDKefD3ANZ2HgBwPVT6W7ghj2NO5OJEJt7GcUJbg"></script>
 <script src="https://thataustrianone.eu/assets/garden.js?v=3"></script>
 </body>
