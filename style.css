@@ -162,3 +162,11 @@ footer a:hover { color: var(--text); text-decoration: underline; text-underline-
   .btn { transition: none; }
   .btn:active { transform: none; }
 }
+
+/* legal document (from Legal-Page/build.py) */
+.legal { columns: auto; }
+.doc { display: grid; grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr); gap: 0 48px; align-items: start; }
+.doc nav { display: block; position: sticky; top: 16px; }
+.doc nav ol { margin: 0; padding-left: 1.5rem; }
+.doc nav a { display: inline-block; min-height: 32px; }
+@media (max-width: 720px) { .doc { grid-template-columns: minmax(0, 1fr); } .doc nav { position: static; } }
